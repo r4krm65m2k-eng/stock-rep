@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年6月 株価変動レポート | 鈴木天人</title>
+<style>
+  :root{
+    --paper:#f7f5f0;
+    --ink:#1c1c1a;
+    --rule:#1c1c1a;
+    --red:#a13d2e;
+    --green:#3f6e52;
+    --gold:#b9924a;
+    --gray:#6f6c64;
+    --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --sans: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+    --mono: "JetBrains Mono", "Courier New", monospace;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== Masthead ===== */
+  header.masthead{
+    border-bottom:4px solid var(--ink);
+    padding:28px 24px 16px;
+    text-align:center;
+  }
+  .masthead .logo{
+    width:64px;
+    height:64px;
+    margin:0 auto 10px;
+    display:block;
+  }
+  .masthead .date-line{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.2em;
+    color:var(--gray);
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .masthead h1{
+    font-family:var(--serif);
+    font-size:clamp(28px, 7vw, 46px);
+    font-weight:700;
+    letter-spacing:.06em;
+    margin:0;
+    line-height:1.3;
+  }
+  .masthead .sub{
+    font-size:13px;
+    color:var(--gray);
+    margin-top:10px;
+    letter-spacing:.05em;
+  }
+
+  /* ===== Ticker tape ===== */
+  .ticker-wrap{
+    border-bottom:1px solid var(--ink);
+    background:var(--ink);
+    overflow:hidden;
+    white-space:nowrap;
+    position:relative;
+  }
+  .ticker{
+    display:inline-block;
+    padding:8px 0;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--paper);
+    letter-spacing:.05em;
+    animation: scroll-left 38s linear infinite;
+  }
+  .ticker span{ margin:0 22px; }
+  .up{color:#9bd4af;}
+  .down{color:#f0a59a;}
+  @keyframes scroll-left{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker{animation:none;}
+  }
+
+  /* ===== Layout ===== */
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:34px 22px 70px;
+  }
+
+  /* Hero stat */
+  .hero{
+    text-align:center;
+    padding:18px 0 30px;
+    border-bottom:1px solid #d8d3c6;
+    margin-bottom:30px;
+  }
+  .hero .index-name{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.25em;
+    color:var(--gray);
+    text-transform:uppercase;
+  }
+  .hero .index-value{
+    font-family:var(--serif);
+    font-size:clamp(46px,12vw,80px);
+    font-weight:700;
+    margin:6px 0;
+    letter-spacing:.02em;
+  }
+  .hero .index-change{
+    font-family:var(--mono);
+    font-size:16px;
+  }
+  .hero .index-change.down{color:var(--red);}
+  .hero .index-change.up{color:var(--green);}
+
+  /* Lead paragraph */
+  .lead{
+    font-family:var(--serif);
+    font-size:18px;
+    line-height:2;
+    margin-bottom:30px;
+  }
+  .lead .drop{
+    font-size:64px;
+    font-family:var(--serif);
+    font-weight:700;
+    float:left;
+    line-height:.85;
+    padding:6px 10px 0 0;
+    color:var(--red);
+  }
+
+  /* Section headers */
+  h2{
+    font-family:var(--serif);
+    font-size:22px;
+    letter-spacing:.06em;
+    margin:46px 0 16px;
+    padding-bottom:8px;
+    border-bottom:2px solid var(--ink);
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h2 .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--paper);
+    background:var(--ink);
+    padding:3px 8px;
+    letter-spacing:.1em;
+    border-radius:2px;
+  }
+
+  p{ margin:0 0 16px; }
+
+  /* Source quote blocks */
+  .src{
+    margin:22px 0;
+    padding:16px 18px;
+    background:#fff;
+    border-left:3px solid var(--gold);
+    box-shadow:0 1px 2px rgba(0,0,0,.04);
+  }
+  .src p{
+    margin:0 0 8px;
+    font-size:15px;
+  }
+  .src .from{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--gray);
+    letter-spacing:.05em;
+  }
+  .src .from::before{ content:"— "; }
+
+  /* Pull data table */
+  .data-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--ink);
+    margin:24px 0;
+    border:1px solid var(--ink);
+  }
+  .data-grid .cell{
+    background:var(--paper);
+    padding:14px 16px;
+  }
+  .data-grid .cell .k{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--gray);
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    margin-bottom:4px;
+  }
+  .data-grid .cell .v{
+    font-family:var(--serif);
+    font-size:20px;
+    font-weight:700;
+  }
+  .data-grid .cell .v.down{color:var(--red);}
+  .data-grid .cell .v.up{color:var(--green);}
+
+  /* Sources list */
+  .sources-list{
+    margin-top:50px;
+    padding-top:24px;
+    border-top:1px solid #d8d3c6;
+    font-size:13px;
+    color:var(--gray);
+  }
+  .sources-list h3{
+    font-family:var(--serif);
+    font-size:15px;
+    color:var(--ink);
+    margin-bottom:10px;
+    letter-spacing:.05em;
+  }
+  .sources-list ol{
+    padding-left:22px;
+    margin:0;
+  }
+  .sources-list li{
+    margin-bottom:6px;
+    line-height:1.6;
+  }
+  .sources-list a{
+    color:var(--gray);
+    text-decoration:none;
+    border-bottom:1px dotted var(--gray);
+  }
+
+  /* Disclaimer */
+  .disclaimer{
+    margin-top:24px;
+    font-size:12px;
+    color:var(--gray);
+    background:#efece4;
+    padding:14px 16px;
+    border-radius:2px;
+  }
+
+  /* Footer / byline */
+  footer{
+    margin-top:50px;
+    padding:24px 0 40px;
+    text-align:center;
+    border-top:4px solid var(--ink);
+  }
+  footer .byline{
+    font-family:var(--serif);
+    font-size:15px;
+    letter-spacing:.1em;
+  }
+  footer .byline .label{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--gray);
+    letter-spacing:.2em;
+    display:block;
+    margin-bottom:6px;
+    text-transform:uppercase;
+  }
+  footer .copyright{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--gray);
+    margin-top:14px;
+  }
+
+  /* Mobile tweaks */
+  @media (max-width:480px){
+    .data-grid{grid-template-columns:1fr;}
+    .lead .drop{font-size:52px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <img class="logo" src="data:image/png;base64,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" alt="サイトロゴ">
+  <div class="date-line">2026年6月14日（日）｜マーケット・レポート</div>
+  <h1>株価はなぜ動くのか</h1>
+  <div class="sub">2026年6月、史上最高値更新と急落が同じ週に起きた理由を読む</div>
+</header>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>日経平均 <span class="up">▲ 68,402.13（+2.50%）</span></span>
+    <span>TOPIX <span class="up">▲ 3,9xx pt</span></span>
+    <span>SOX指数 <span class="down">▼ -10.3%（6/5）</span></span>
+    <span>S&amp;P500情報技術 <span class="down">▼ -5.8%</span></span>
+    <span>VIX 21台</span>
+    <span>ドル円 注視継続</span>
+    <span>日経平均 <span class="up">▲ 68,402.13（+2.50%）</span></span>
+    <span>TOPIX <span class="up">▲ 3,9xx pt</span></span>
+    <span>SOX指数 <span class="down">▼ -10.3%（6/5）</span></span>
+    <span>S&amp;P500情報技術 <span class="down">▼ -5.8%</span></span>
+    <span>VIX 21台</span>
+    <span>ドル円 注視継続</span>
+  </div>
+</div>
+
+<main>
+
+  <section class="hero">
+    <div class="index-name">日経平均株価（2026年6月3日）</div>
+    <div class="index-value">68,402.13</div>
+    <div class="index-change up">前日比 +1,667.89円（+2.50%）史上最高値を2日ぶりに更新</div>
+  </section>
+
+  <p class="lead">
+    <span class="drop">2026</span>年6月、日本株は一週間のうちに天国と地獄を行き来した。6月3日には日経平均が初めて68,000円の節目を突破し、史上最高値を更新。その熱気もわずか数日で米国株急落の波にさらわれ、8日には一時3,000円超の急落に見舞われた。なぜこれほど短期間で株価は揺れるのか。複数の市場分析から、その背景を読み解く。
+  </p>
+
+  <h2><span class="tag">01</span>最高値更新の熱狂</h2>
+  <p>
+    6月3日の東京市場は、日本の金融史に刻まれる一日となった。これまで強い上値抵抗線として意識されていた68,000円の節目を史上初めて突破し、取引時間中には一時2,000円超高となる場面もあった。
+  </p>
+  <div class="src">
+    <p>2026年6月3日の東京株式市場は歴史的な一日となり、日経平均株価は前日比1,667.89円高の68,402.13円で取引を終え、史上最高値を更新したと報じられている。取引中には一時2,000円を超える上げ幅となった。</p>
+    <div class="from">note「2026/6/3 マーケットレビュー」</div>
+  </div>
+  <p>
+    この急騰の主因は、AI・半導体関連企業の好決算だ。生成AI向けデータセンター需要の拡大を背景に、半導体製造装置やメモリー関連企業の収益見通しが上方修正され、東京エレクトロンやアドバンテストといった主力株に資金が流入した。
+  </p>
+  <div class="src">
+    <p>2026年6月時点では、AI・半導体関連企業の決算が市場予想を上回り、生成AI向けデータセンター需要を背景に収益見通しが上方修正される企業が増えていることが日本株上昇の大きな原動力になっていると指摘されている。</p>
+    <div class="from">EBC Financial Group「日経平均株価が最高値を更新する理由」</div>
+  </div>
+
+  <h2><span class="tag">02</span>わずか数日後の急落</h2>
+  <p>
+    だが熱狂は長くは続かなかった。週明け6月8日の東京市場では、前週末の米国株急落を受けて主要株価指数が大幅安となり、日経平均は一時3,000円を超える急落となった。これまで上昇をけん引してきた半導体関連株が、今度は売りの中心になった。
+  </p>
+  <div class="src">
+    <p>週明けの東京株式市場では、アメリカの利上げ観測を背景に、これまで上昇が続いてきた半導体関連の銘柄を中心に売り注文が膨らみ、日経平均株価は一時3,000円を超える急落となったと伝えられている。</p>
+    <div class="from">NHKニュース「株価 終値は過去5番目の下落幅」</div>
+  </div>
+
+  <div class="data-grid">
+    <div class="cell">
+      <div class="k">SOX指数（米半導体）6/5</div>
+      <div class="v down">-10.3%</div>
+    </div>
+    <div class="cell">
+      <div class="k">S&amp;P500情報技術 6/5</div>
+      <div class="v down">-5.8%</div>
+    </div>
+    <div class="cell">
+      <div class="k">VIX（恐怖指数）</div>
+      <div class="v">21台</div>
+    </div>
+    <div class="cell">
+      <div class="k">米国株ETF全体</div>
+      <div class="v up">純流入優勢</div>
+    </div>
+  </div>
+
+  <h2><span class="tag">03</span>引き金は「米雇用統計」と「FRBのタカ派化」</h2>
+  <p>
+    急落の発端は、米国の雇用統計の上振れだった。これにより米連邦準備理事会（FRB）が金融引き締めに前向きな姿勢、いわゆる「タカ派化」を強めるとの懸念が一気に広がり、過熱していたAI・半導体株への警戒が連鎖した。
+  </p>
+  <div class="src">
+    <p>米国株急落の要因として、米雇用統計の上振れを受けたFRBのタカ派化への懸念と、AI・半導体株の過熱感への警戒が挙げられている。一方で、米国市場全体ではETFへの資金純流入が優勢な状態が続いていたことも指摘されている。</p>
+    <div class="from">野村證券ストラテジスト「米半導体株急落で日本株大幅安」</div>
+  </div>
+  <p>
+    米国市場では、ハイテク株比率の高いナスダック総合指数が前日比4%安を記録。これは2025年4月の関税ショック以来、約1年ぶりの急落幅だったという。
+  </p>
+  <div class="src">
+    <p>ナスダック総合株価指数は前日比4%安となり、2025年4月の関税ショック以来、約1年ぶりの下落率を記録したと報じられている。過熱する人工知能投資への警戒感から、半導体関連株の弱さが続いているとされる。</p>
+    <div class="from">日本経済新聞「米ナスダック総合4%安」</div>
+  </div>
+
+  <h2><span class="tag">04</span>もう一つの不安要因 ― 中東情勢</h2>
+  <p>
+    株価変動の背景には、地政学リスクも横たわっている。中東情勢の緊迫化は原油価格を通じて日本経済に直結する。日本は原油の中東依存度が極めて高く、地域情勢の変化は企業コストや消費者物価にも影響を及ぼす構造的なリスク要因だ。
+  </p>
+  <div class="src">
+    <p>原油価格の高騰が数カ月以内に落ち着くという前提のもとで日本株の上昇基調継続が予想される一方、中東での戦闘の長期化が為替市場にも影響を与え、原油価格の高騰が想定以上に長期化することがリスク要因として挙げられている。</p>
+    <div class="from">三井住友DSアセットマネジメント「先月のマーケットの振り返り」</div>
+  </div>
+  <p>
+    実際、野村證券は2026年度の業績見通しについて、中東情勢の織り込みがまだ十分でない可能性を指摘。中東情勢が正常化すれば、AI・半導体需要の底堅さや国内消費の回復を背景に、株価指数が再び高値を更新する展開を想定しているという。
+  </p>
+  <div class="src">
+    <p>2026年度の会社予想は中東情勢の織り込みがやや甘い面が見られるとした上で、中東情勢が正常化し、AI・半導体需要の底堅さや国内消費者の購買力回復などが発現することで、株価指数が再び高値を更新する展開が想定されている。</p>
+    <div class="from">野村證券ストラテジスト「日経平均株価見通しを2026年末68,000円に上方修正」</div>
+  </div>
+
+  <h2><span class="tag">05</span>「円高＝株安」は本当か</h2>
+  <p>
+    為替の動きも株価変動の話題で必ず取り上げられるテーマだが、過去のデータは単純な図式を裏切る。1975年から2025年までの50年間で円高となった年は27回あったが、そのうち株高となった年は15回にも及ぶという。
+  </p>
+  <div class="src">
+    <p>1975年から2025年までの50年間でTOPIXとドル円の年間騰落率を見ると、円高で終わった年は27回あるが、そのうち株高となった年は15回あり、円高が必ずしも株安を意味するわけではないと分析されている。</p>
+    <div class="from">野村證券・池田雄之輔氏「2026年も日経平均株価の上昇を予想」</div>
+  </div>
+
+  <h2><span class="tag">06</span>先行きをどう見るか ― 強気シナリオの中身</h2>
+  <p>
+    一連の急落・急騰を経ても、複数の証券会社は中長期的な強気シナリオを維持している。野村證券のメインシナリオでは、TOPIXは2026年末に4,000、日経平均株価は60,000円から68,000円程度への到達が見込まれており、上振れシナリオではさらに高い水準も想定されている。
+  </p>
+  <div class="src">
+    <p>メインシナリオではTOPIXが2026年末に4,000、日経平均株価が2026年末に60,000円に達すると見込まれており、PER（株価収益率）は現行の18倍強から徐々に15〜16倍前後に収束すると想定されている。</p>
+    <div class="from">野村證券ストラテジスト「2026年末の日本株見通しを上方修正」</div>
+  </div>
+  <p>
+    この強気シナリオを支える要因として、企業業績の改善は半導体分野だけにとどまらない。金融大手や輸出関連企業でも好決算が相次ぎ、増配や自社株買いといった株主還元策の強化が投資家から評価されているという。
+  </p>
+
+  <h2><span class="tag">07</span>政策面の転換点 ― 「デフレ時代の歴史的産物」を見直す年</h2>
+  <p>
+    マクロ政策の議論にも変化の兆しがある。長年日本経済を縛ってきたプライマリーバランス（PB）黒字化目標について、債務対GDP目標への見直しが検討される可能性が指摘されている。
+  </p>
+  <div class="src">
+    <p>2026年6月の経済財政運営の基本方針では、プライマリーバランス黒字化目標を債務対GDP目標へ見直す可能性が高いとみられており、2026年はこうした「デフレ時代の歴史的産物」を見直す場面に多く出会う一年になると分析されている。</p>
+    <div class="from">野村ウェルスタイル「2026年の日本株見通し」</div>
+  </div>
+  <p>
+    こうした政策面の転換期待と、AI・半導体需要という構造的な追い風、そして中東情勢や米金融政策という短期的な火種。この三つが綱引きを続ける限り、株価は当面、上にも下にも大きく動く展開が続きそうだ。
+  </p>
+
+  <div class="disclaimer">
+    本記事は、2026年6月時点で公開された複数の市場レポート・報道をもとに、株価変動の背景を整理した参考情報です。投資勧誘を目的としたものではなく、将来の投資成果を示唆・保証するものでもありません。投資の最終判断は、ご自身の責任で行ってください。
+  </div>
+
+  <div class="sources-list">
+    <h3>参照元</h3>
+    <ol>
+      <li>野村ウェルスタイル「2026年の日本株見通し 日経平均株価は年末55,000円がメインシナリオ」</li>
+      <li>野村ウェルスタイル「米半導体株急落で日本株大幅安 過去は一進一退後に上昇基調へ」</li>
+      <li>野村ウェルスタイル「2026年末の日本株見通しを日経平均株価60,000円に上方修正」</li>
+      <li>EBC Financial Group「日経平均株価が最高値を更新する理由【2026年6月最新】」</li>
+      <li>note「2026/6/3 マーケットレビュー：日経平均68,000円突破という歴史的急騰の深層」</li>
+      <li>NHKニュース「株価 終値は過去5番目の下落幅 米の利上げ観測背景に」</li>
+      <li>日本経済新聞「米ナスダック総合4%安、関税ショック以来 半導体株に警戒」</li>
+      <li>三井住友DSアセットマネジメント「先月のマーケットの振り返り（2026年4月）」</li>
+      <li>野村ウェルスタイル「2026年も日経平均株価の上昇を予想 脱デフレの『転換点』が鮮明に」</li>
+      <li>野村ウェルスタイル「日経平均株価見通しを2026年末68,000円に上方修正」</li>
+    </ol>
+  </div>
+
+</main>
+
+<footer>
+  <div class="byline">
+    <span class="label">Site Created by</span>
+    鈴木天人
+  </div>
+  <div class="copyright">© 2026 株価変動レポート ｜ 各種データの引用元は本文・参照元一覧の通り</div>
+</footer>
+
+</body>
+</html>
